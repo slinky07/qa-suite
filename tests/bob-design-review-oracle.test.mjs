@@ -51,6 +51,6 @@ test("Bob gates, scopes, and isolates design-review oracles", async () => {
 });
 
 test("setup prefills only approved design reviews", async () => {
-  const skill = flat(await read("qa-suite/SKILL.md"));
-  assert.match(skill, /Prefill a design review as an approved design review only when its status is `Approved` or `Approved with fixes`\./);
+  const setup = flat(await read("qa-suite/references/first-run.md"));
+  assert.match(setup, /Prefill a design review as an approved design review only when its status is `Approved` or `Approved with fixes`\./);
 });

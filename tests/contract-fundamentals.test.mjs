@@ -48,6 +48,24 @@ function normalizeTriggerRows(markdown, heading) {
     );
 }
 
+test("the workflow links directly to each step-specific procedure", async () => {
+  const router = await readRepositoryFile("qa-suite/SKILL.md");
+  const workflow = extractSection(router, "## Workflow");
+  for (const procedure of [
+    "first-run",
+    "run-preparation",
+    "post-fix-lifecycle",
+    "temporary-dispatch",
+    "lane-dispatch",
+    "synthesis",
+    "proposal-workflow",
+  ]) {
+    const path = `references/${procedure}.md`;
+    assert.ok(workflow.includes(`](${path})`), `missing route to ${path}`);
+    assert.ok((await readRepositoryFile(`qa-suite/${path}`)).trim(), `empty ${path}`);
+  }
+});
+
 test("README names the invocable Claude plugin commands", async () => {
   const readme = await readRepositoryFile("README.md");
 
@@ -70,12 +88,14 @@ test("README names the invocable Claude plugin commands", async () => {
 });
 
 test("risk acceptance remains a human-controlled lifecycle contract", async () => {
-  const [skill, readme, releaseCommand] = await Promise.all([
+  const [skill, synthesis, dispatch, readme, releaseCommand] = await Promise.all([
     readRepositoryFile("qa-suite/SKILL.md"),
+    readRepositoryFile("qa-suite/references/synthesis.md"),
+    readRepositoryFile("qa-suite/references/lane-dispatch.md"),
     readRepositoryFile("README.md"),
     readRepositoryFile(".claude/commands/qa-release.md"),
   ]);
-  const section = extractSection(skill, "### Risk acceptance");
+  const section = extractSection(synthesis, "### Risk acceptance");
 
   assert.match(section, /`accepted` and `wontfix` are finding statuses/);
   assert.match(section, /human is the only decision authority/);
@@ -94,7 +114,7 @@ test("risk acceptance remains a human-controlled lifecycle contract", async () =
   );
   assert.doesNotMatch(verdictVocabulary, /`accepted`|`wontfix`/);
   assert.match(
-    skill,
+    dispatch,
     /applies valid risk acceptance during final synthesis and then the\s+most-conservative-verdict rule/,
   );
   assert.match(
@@ -224,7 +244,7 @@ test("supported compatibility core-flow failure uses canonical No-Go", async () 
 });
 
 test("verbatim dispatch has one canonical definition", async () => {
-  const skill = await readRepositoryFile("qa-suite/SKILL.md");
+  const skill = await readRepositoryFile("qa-suite/references/lane-dispatch.md");
   const headingCount = skill
     .split("\n")
     .filter((line) => line === "### Verbatim dispatch").length;
@@ -240,16 +260,17 @@ test("verbatim dispatch has one canonical definition", async () => {
 });
 
 test("smoke No-Go and Blocked both gate deeper lanes", async () => {
-  const [skill, readme, regressionCommand, releaseCommand] = await Promise.all(
+  const [skill, dispatch, readme, regressionCommand, releaseCommand] = await Promise.all(
     [
       readRepositoryFile("qa-suite/SKILL.md"),
+      readRepositoryFile("qa-suite/references/lane-dispatch.md"),
       readRepositoryFile("README.md"),
       readRepositoryFile(".claude/commands/qa-regression.md"),
       readRepositoryFile(".claude/commands/qa-release.md"),
     ],
   );
 
-  assert.match(skill, /If smoke reports\s+`No-Go` or `Blocked`, stop/);
+  assert.match(dispatch, /If smoke reports\s+`No-Go` or `Blocked`, stop/);
   assert.match(
     skill,
     /If smoke reports `No-Go` or\s+`Blocked`, nothing else runs/,
@@ -271,11 +292,11 @@ test("smoke No-Go and Blocked both gate deeper lanes", async () => {
   );
   assert.match(regressionCommand, /After a Go-family smoke verdict/);
   assert.match(releaseCommand, /After a Go-family smoke verdict/);
-  assert.match(skill, /After a Go-family smoke verdict/);
+  assert.match(dispatch, /After a Go-family smoke verdict/);
   assert.match(readme, /after a Go-family smoke verdict/);
 
-  assert.doesNotMatch(skill, /If smoke reports\s+No-Go,/);
-  assert.doesNotMatch(skill, /stop deeper agents on smoke No-Go/);
+  assert.doesNotMatch(dispatch, /If smoke reports\s+No-Go,/);
+  assert.doesNotMatch(dispatch, /stop deeper agents on smoke No-Go/);
   assert.doesNotMatch(readme, /If smoke is No-Go,/);
 });
 
@@ -318,7 +339,7 @@ test("every shipped lane declares a numeric time box", async () => {
   const bob = lanes.find(({ path }) => path.endsWith("/bob-qa.md")).markdown;
   assert.match(extractSection(bob, "## Time box"), /15-minute.*60-minute/s);
 
-  const skill = await readRepositoryFile("qa-suite/SKILL.md");
+  const skill = await readRepositoryFile("qa-suite/references/lane-dispatch.md");
   assert.match(
     skill,
     /effective time box\s+is a valid positive dispatch override permitted by the lane when one is\s+supplied; otherwise it is the lane file's default/,

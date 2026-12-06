@@ -146,6 +146,8 @@ test("temporary specialist is report-folder-only and uses the exact identity", a
 test("distribution exposes ten persistent lanes and eleven Claude adapters", async () => {
   const [
     skill,
+    setup,
+    dispatch,
     readme,
     plugin,
     claudeMarketplace,
@@ -155,6 +157,8 @@ test("distribution exposes ten persistent lanes and eleven Claude adapters", asy
   ] =
     await Promise.all([
       readRepositoryFile("qa-suite/SKILL.md"),
+      readRepositoryFile("qa-suite/references/first-run.md"),
+      readRepositoryFile("qa-suite/references/lane-dispatch.md"),
       readRepositoryFile("README.md"),
       readRepositoryFile(".claude-plugin/plugin.json").then(JSON.parse),
       readRepositoryFile(".claude-plugin/marketplace.json").then(JSON.parse),
@@ -181,7 +185,7 @@ test("distribution exposes ten persistent lanes and eleven Claude adapters", asy
     1,
   );
   assert.match(
-    skill,
+    setup,
     /ten fixed persistent-lane\s+wrappers plus one generic temporary-specialist adapter/,
   );
   assert.match(readme, /eleven Claude adapters total/);
@@ -199,12 +203,12 @@ test("distribution exposes ten persistent lanes and eleven Claude adapters", asy
       new URL("../.codex/agents/temporary-specialist.toml", import.meta.url),
     ),
   );
-  assert.match(skill, /Codex has no temporary-specialist wrapper/);
+  assert.match(dispatch, /Codex has no temporary-specialist wrapper/);
 });
 
 test("public orchestration preserves ledger v1 compatibility and v2 authority", async () => {
   const [skill, readme] = await Promise.all([
-    readRepositoryFile("qa-suite/SKILL.md"),
+    readRepositoryFile("qa-suite/references/run-preparation.md"),
     readRepositoryFile("README.md"),
   ]);
   const ledger = extractSection(skill, "## Finding ledger");

@@ -128,8 +128,8 @@ test("public docs and standalone Smoke templates mirror controlled prose", async
 });
 
 test("lane report schemas defer to the central rule and avoid open-ended narrative", async () => {
-  const [skill, ledger, ...lanes] = await Promise.all([
-    readRepositoryFile("qa-suite/SKILL.md"),
+  const [summary, ledger, ...lanes] = await Promise.all([
+    readRepositoryFile("qa-suite/references/synthesis.md"),
     readRepositoryFile("qa-suite/references/finding-ledger.md"),
     ...lanePaths.map(readRepositoryFile),
   ]);
@@ -139,7 +139,7 @@ test("lane report schemas defer to the central rule and avoid open-ended narrati
   }
 
   const synthesis = normalizeWhitespace(
-    extractSection(skill, "### Specialist synthesis"),
+    extractSection(summary, "### Specialist synthesis"),
   );
   const verdictSelection = synthesis.indexOf(
     "applies valid risk acceptance and the most conservative verdict",
