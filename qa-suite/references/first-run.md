@@ -136,8 +136,10 @@ directly without the orchestrator ("use the <project>-smoke-qa agent"),
 wants the project's QA entry point versioned with the repo for the whole
 team, or works in a host session where the qa-suite plugin may not be
 installed. When both exist and the orchestrator is running, the repo-local
-smoke agent is an acceptable dispatch target for the smoke lane; all other
-lanes stay on the plugin-shipped agents.
+smoke agent is an acceptable dispatch target for the smoke lane when the
+formal naming guard is off. With the guard enabled, use the plugin's named
+smoke agent or a fresh generic child with the formal smoke routing header.
+All other persistent lanes follow the usual host dispatch rules.
 
 Setup happens once per project. Every later run finds the file and skips
 straight to the workflow.

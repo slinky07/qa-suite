@@ -1,0 +1,12 @@
+{
+  "smoke-qa": "Smoke QA",
+  "regression-qa": "Regression QA",
+  "fresh-user-qa": "Fresh-User QA",
+  "performance-qa": "Performance QA",
+  "reliability-qa": "Reliability QA",
+  "deployment-qa": "Deployment QA",
+  "data-integrity-qa": "Data Integrity QA",
+  "security-qa": "Security QA",
+  "api-qa": "API QA",
+  "compatibility-qa": "Compatibility QA"
+}

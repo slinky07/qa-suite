@@ -27,6 +27,42 @@
    deployment/container QA or a release audit. State which path was used in
    the report's Environment section.
 
+### Formal lane names
+
+Use the selected lane's exact ID and title from [the lane roster](lane-names.json).
+Keep the task topic in the scope. For example, the title for `fresh-user-qa` is
+`Fresh-User QA`. For confirmation of an old `bob-qa` finding, use the current
+agent and title and preserve the historical finding identity in the manifest.
+
+- On Claude Code use the registered `qa-suite:<lane-id>` agent type and its
+  formal title as the Agent tool's `description`. With the guard enabled,
+  use the plugin's smoke agent or a fresh generic child for orchestrated smoke.
+  Project-specific smoke profiles remain available for direct invocation.
+- On Codex select the registered lane's `agent_type` when the tool exposes
+  it. Each profile has the lane ID as its name and the formal title as its only
+  nickname. On v2 set `task_name` to the lane ID with underscores, such as
+  `fresh_user_qa`. This field accepts lowercase letters, digits and underscores.
+- If the host lacks the registered role, use a fresh generic child with the
+  selected lane's exact contract path in the prompt. Use the same formal
+  title or Codex task handle wherever the tool accepts a label. Record the
+  actual dispatch type, label and title. If the host assigns its own display
+  nickname, retain the formal title in the run record.
+- In single-session fallback, label each lane with its formal title and lane ID.
+  A registered temporary specialist uses its exact resolved registry identity.
+
+Start a persistent-lane prompt with a one-line routing header, then a blank
+line and the neutral dispatch envelope. List precisely one lane assignment.
+For example, begin a Smoke QA prompt with this line:
+
+```text
+QA-Suite dispatch: [{"lane":"smoke-qa","contract":"references/agents/smoke-qa.md"}]
+```
+
+Resolve the contract from the installed skill. Only this header assigns the
+lane and contract. Verbatim scope in the body can mention other files.
+For older packets, the guard also recognizes a leading standalone instruction
+such as `Read references/agents/smoke-qa.md`.
+
 ### Specialist dispatch envelope
 
 The specialist mission in a lane file is that lane's stable purpose.
@@ -193,8 +229,8 @@ When the Codex delegation tool offers a choice to fork or inherit the
 current conversation context, do not fork/inherit it for QA lanes. Start
 each QA subagent from a fresh, self-contained prompt containing only the
 neutral dispatch context listed above. In current Codex multi-agent tools,
-that means leaving `fork_context` unset/false rather than copying the
-orchestrator thread.
+use `fork_turns: "none"` on v2 and `fork_context: false` on versions that
+offer that switch. An omitted v2 `fork_turns` inherits the parent conversation.
 
 Codex subagents inherit the parent task's sandbox and permission mode. Set
 the parent task permissions before dispatch, and keep each QA subagent

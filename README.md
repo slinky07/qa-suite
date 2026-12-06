@@ -322,7 +322,30 @@ requires a later explicit user request.
 
 In Codex Desktop, Codex CLI, and the Codex IDE extension, qa-suite should run as a root-orchestrated subagent workflow: the main task reads the skill, selects lanes, runs `smoke-qa` first as one child subagent, and then dispatches one direct child subagent for each remaining selected lane only after a Go-family smoke verdict.
 
-Codex skill instructions can request delegation, so qa-suite does not need separate Codex custom-agent files to enforce this rule. If the active Codex tool offers a way to fork or inherit the current conversation context, leave it off for QA lanes. Each QA subagent should start from a fresh, self-contained prompt containing only project-visible context and its own lane instructions. This preserves the fresh-user perspective, keeps smoke independent, and avoids turning the implementation agent's prior reasoning into QA evidence.
+Each persistent lane has a [formal title](qa-suite/references/lane-names.json).
+Claude Code selects the plugin's named agent and uses the title as the Agent
+tool's description. Codex v2 uses an underscore task handle such as
+`fresh_user_qa` and starts a fresh child with `fork_turns: "none"`.
+
+QA-Suite ships ten [Codex profiles](.codex/agents/) and ten generated Claude
+lane wrappers. Codex discovers profiles in its user or project agent directory.
+Installing the plugin in a different project supplies the skill and hook. To
+register a named Codex profile there, install the desired TOML in the host's
+user or project agent directory and start a fresh session. Without a
+registered profile, dispatch a fresh child with the canonical contract path
+and lane handle. Generated profiles use the formal title as their sole
+nickname. The [dispatch instructions](qa-suite/references/lane-dispatch.md#formal-lane-names)
+cover generic children, project smoke adapters and single-session fallback.
+
+The optional plugin spawn guard is **off by default**. Start the host with
+`QA_SUITE_SPAWN_GUARD=1` and enable plugin hooks. In Codex, review and trust
+the plugin hook in `/hooks`. Claude Code and Codex load `hooks/hooks.json`
+from the installed plugin. A local skill archive contains the run instructions.
+Guard execution requires Node.js in the hook environment.
+
+To update generated profiles after a roster or contract metadata change, run
+`node scripts/generate-lane-agents.mjs --write`. Run the same command with
+`--check` to verify both host formats.
 
 Codex subagents inherit the parent task's sandbox and permission mode. Choose
 the parent permission mode before dispatch and keep QA subagents read-only
