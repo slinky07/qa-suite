@@ -20,27 +20,29 @@ const persistentLanes = [
 ];
 
 test("distributed skill closes the host-neutral reconciliation sequence", async () => {
-  const [skill, readme, protocol] = await Promise.all([
-    repositoryFile("qa-suite/SKILL.md"),
+  const [preparation, synthesis, readme, protocol] = await Promise.all([
+    repositoryFile("qa-suite/references/run-preparation.md"),
+    repositoryFile("qa-suite/references/synthesis.md"),
     repositoryFile("README.md"),
     repositoryFile("qa-suite/references/finding-reconciliation.md"),
   ]);
 
+  const workflow = `${preparation}\n${synthesis}`;
   const ordered = [
     "finding-reconciliation.mjs dispatch",
     "helper's `inventory` command",
     "call `review`",
     "Call `materialize`",
     "`reconcile`, then `verify`",
-  ].map((value) => skill.indexOf(value));
+  ].map((value) => workflow.indexOf(value));
   assert.ok(ordered.every((index) => index >= 0));
   assert.deepEqual(ordered, [...ordered].sort((left, right) => left - right));
-  assert.match(skill, /never add deeper lanes after\s+smoke/);
-  assert.match(skill, /explicit\s+`unexecuted` records/);
-  assert.match(skill, /exact-component\s+stable candidates/);
-  assert.match(skill, /never\s+reads, copies, or authors the full ledger/);
-  assert.match(skill, /does not\s+calculate completeness, ledger evolution, receipt totals, publication, or\s+persistence/);
-  assert.match(skill, /Ledger reconciled; persistence pending human commit/);
+  assert.match(preparation, /never add deeper lanes after\s+smoke/);
+  assert.match(preparation, /explicit\s+`unexecuted` records/);
+  assert.match(synthesis, /exact-component\s+stable candidates/);
+  assert.match(synthesis, /never\s+reads, copies, or authors the full ledger/);
+  assert.match(synthesis, /does not\s+calculate completeness, ledger evolution, receipt totals, publication, or\s+persistence/);
+  assert.match(synthesis, /Ledger reconciled; persistence pending human commit/);
   assert.match(readme, /Codex, Claude Code, Claude\.ai, and fallback hosts\s+transport the same canonical task bytes/);
   assert.match(protocol, /`review` also requires the frozen\s+inventory and one exact component/);
 });

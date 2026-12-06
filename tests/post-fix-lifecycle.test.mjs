@@ -159,7 +159,7 @@ test("lane reports propose ledger rows without reading the ledger", async () => 
 });
 
 test("mission modes preserve discovery isolation and lifecycle visibility", async () => {
-  const skill = await readRepositoryFile("qa-suite/SKILL.md");
+  const skill = await readRepositoryFile("qa-suite/references/post-fix-lifecycle.md");
   const lifecycle = extractSection(skill, "## Post-fix lifecycle");
   const missions = extractSection(lifecycle, "### Mission modes");
 
@@ -174,7 +174,7 @@ test("mission modes preserve discovery isolation and lifecycle visibility", asyn
 });
 
 test("post-fix confirmation is candidate-bound and neutrally dispatched", async () => {
-  const skill = await readRepositoryFile("qa-suite/SKILL.md");
+  const skill = await readRepositoryFile("qa-suite/references/post-fix-lifecycle.md");
   const lifecycle = extractSection(skill, "## Post-fix lifecycle");
   const candidate = extractSection(
     lifecycle,
@@ -220,7 +220,7 @@ test("post-fix confirmation is candidate-bound and neutrally dispatched", async 
 });
 
 test("four dispositions map into the canonical verdict system", async () => {
-  const skill = await readRepositoryFile("qa-suite/SKILL.md");
+  const skill = await readRepositoryFile("qa-suite/references/post-fix-lifecycle.md");
   const lifecycle = extractSection(skill, "## Post-fix lifecycle");
   const dispositions = extractSection(
     lifecycle,
@@ -259,7 +259,7 @@ test("four dispositions map into the canonical verdict system", async () => {
 
 test("candidate supersession gates impact-scoped post-fix synthesis", async () => {
   const [skill, readme] = await Promise.all([
-    readRepositoryFile("qa-suite/SKILL.md"),
+    readRepositoryFile("qa-suite/references/post-fix-lifecycle.md"),
     readRepositoryFile("README.md"),
   ]);
   const lifecycle = extractSection(skill, "## Post-fix lifecycle");
@@ -311,7 +311,7 @@ test("candidate supersession gates impact-scoped post-fix synthesis", async () =
 
 test("temporary confirmation retains the exact historical identity", async () => {
   const [skill, readme] = await Promise.all([
-    readRepositoryFile("qa-suite/SKILL.md"),
+    readRepositoryFile("qa-suite/references/post-fix-lifecycle.md"),
     readRepositoryFile("README.md"),
   ]);
   const confirmations = extractSection(

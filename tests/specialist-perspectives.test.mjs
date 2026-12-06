@@ -300,7 +300,7 @@ test("mission context preserves fresh discovery and authorized lifecycle inputs"
 });
 
 test("specialist dispatch keeps lifecycle mission separate and neutral", async () => {
-  const skill = await readRepositoryFile("qa-suite/SKILL.md");
+  const skill = await readRepositoryFile("qa-suite/references/lane-dispatch.md");
   const envelope = extractSection(
     skill,
     "### Specialist dispatch envelope",
@@ -322,7 +322,7 @@ test("specialist dispatch keeps lifecycle mission separate and neutral", async (
   assert.match(envelope, /does not add a biography, fictional credentials/);
   assert.doesNotMatch(envelope, /^-\s+lane-selection reason/im);
 
-  const workflow = extractSection(skill, "## Workflow");
+  const workflow = extractSection(skill, "# Dispatch the selected lanes");
   assert.match(
     workflow,
     /expected outcomes outside the lifecycle context permitted for\s+the current mission/,
@@ -330,7 +330,7 @@ test("specialist dispatch keeps lifecycle mission separate and neutral", async (
 });
 
 test("specialist synthesis uses bounded decisions and verified persistence", async () => {
-  const skill = await readRepositoryFile("qa-suite/SKILL.md");
+  const skill = await readRepositoryFile("qa-suite/references/synthesis.md");
   const synthesis = extractSection(skill, "### Specialist synthesis");
 
   assert.match(synthesis, /one `review` projection at a time/);

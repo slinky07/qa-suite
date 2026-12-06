@@ -50,7 +50,7 @@ const proposalFields = [
 test("proposal eligibility is conservative, lifecycle-aware, and configurable", async () => {
   const [reference, skill, readme] = await Promise.all([
     readRepositoryFile("qa-suite/references/issue-proposals.md"),
-    readRepositoryFile("qa-suite/SKILL.md"),
+    readRepositoryFile("qa-suite/references/proposal-workflow.md"),
     readRepositoryFile("README.md"),
   ]);
   const eligibility = normalizeWhitespace(
@@ -137,7 +137,7 @@ test("proposal governance uses only visible sources and fails honestly on unavai
 test("proposal output is copyable, durable, redacted, and complete", async () => {
   const [reference, skill, readme] = await Promise.all([
     readRepositoryFile("qa-suite/references/issue-proposals.md"),
-    readRepositoryFile("qa-suite/SKILL.md"),
+    readRepositoryFile("qa-suite/references/proposal-workflow.md"),
     readRepositoryFile("README.md"),
   ]);
   const artifact = normalizeWhitespace(
@@ -182,7 +182,7 @@ test("proposal output is copyable, durable, redacted, and complete", async () =>
 test("tracker mutation remains a separate user-authorized workflow", async () => {
   const [reference, skill, readme] = await Promise.all([
     readRepositoryFile("qa-suite/references/issue-proposals.md"),
-    readRepositoryFile("qa-suite/SKILL.md"),
+    readRepositoryFile("qa-suite/references/proposal-workflow.md"),
     readRepositoryFile("README.md"),
   ]);
   const authorization = normalizeWhitespace(
@@ -314,18 +314,19 @@ test("sensitive duplicate lookup never exposes search terms to a public tracker"
 });
 
 test("voided risk acceptance remains proposal-eligible without changing status", async () => {
-  const [reference, skill] = await Promise.all([
+  const [reference, summary, proposalWorkflow] = await Promise.all([
     readRepositoryFile("qa-suite/references/issue-proposals.md"),
-    readRepositoryFile("qa-suite/SKILL.md"),
+    readRepositoryFile("qa-suite/references/synthesis.md"),
+    readRepositoryFile("qa-suite/references/proposal-workflow.md"),
   ]);
   const eligibility = normalizeWhitespace(
     extractSection(reference, "## Eligibility"),
   );
   const riskAcceptance = normalizeWhitespace(
-    extractSection(skill, "### Risk acceptance"),
+    extractSection(summary, "### Risk acceptance"),
   );
   const proposalContract = normalizeWhitespace(
-    extractSection(skill, "### Governance-aware issue proposals"),
+    extractSection(proposalWorkflow, "### Governance-aware issue proposals"),
   );
 
   assert.match(riskAcceptance, /Acceptance void — human review required/);
