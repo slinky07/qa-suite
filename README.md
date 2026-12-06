@@ -426,10 +426,13 @@ Compatibility claims are made only for combinations that were actually run. Emul
 
 ## Release Notes
 
-Unreleased
+### v2.0.0
 
-* Renames the usability and accessibility lane to Fresh-User QA (`fresh-user-qa`). The first release with the new name accepts “Bob QA” as an invocation alias. Historical finding IDs, lane identities and report pointers remain valid.
-
+* Change direct Claude Code agent calls from `qa-suite:bob-qa` to `qa-suite:fresh-user-qa`. Update new dispatches and links to the lane contract to use `fresh-user-qa`. The “Bob QA” prompt still selects Fresh-User QA in v2.0.0. Keep historical finding IDs, lane identities and report pointers as recorded.
+* Fresh-User QA can check screens against approved design reviews named in the project’s QA context. Reports cite the review revision or date and the relevant item.
+* CI callers can export the final QA verdict and per-lane results as JSON. The helper returns an exit code for the synthesized result and can render the same result as text.
+* All ten lanes have formal titles for agent dispatch. The optional spawn guard is off by default.
+* The orchestrator loads setup, dispatch and reporting instructions when it reaches each step. All ten lane contracts use shorter instructions.
 
 `v1.6.0`:
 
@@ -452,7 +455,7 @@ Unreleased
 * Extends the closed maintainer evaluation corpus to all ten persistent lanes with operational fixture pairs, real-engine coverage, and stricter evidence and disposition contracts; maintainer evaluation remains outside the distributed package.
 * Adds exact installed-payload verification and pinned update, repeat-install, and rollback procedures for Claude Code, Codex, local skills, and the observable Claude.ai boundary.
 
-Repository package version: `v1.6.0`. The GitHub Releases page is the
+Repository package version: `v2.0.0`. The GitHub Releases page is the
 authority for whether that version has been published.
 
 `v1.4.0`:
