@@ -789,6 +789,9 @@ time means every rerun — even the same lane, same scope, same day —
 creates a new report file. Never overwrite, append to, or delete a
 previous run's report.
 
+After final synthesis, write the [JSON result and CI exit code](references/final-result.md)
+beside the summary. Render the human gate summary from that same result.
+
 ### Verdict vocabulary
 
 Four verdict states plus one qualifier, defined here once — no lane file
