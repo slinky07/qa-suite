@@ -242,7 +242,7 @@ Record the before-action screenshot, apparent primary job, complete control-to-j
 inventory, and failed-interference condition. Cite H8 where filed.
 
 **IA-02 — Group purpose.** For each visible group, use only on-screen text to
-write one sentence describing its purpose to a first-time user. File only if
+write one sentence about what a first-time user believes the group is for. File only if
 you cannot write the sentence or later UI behavior disproves it. Record the
 screenshot, attempted interpretation, and contradictory or absent evidence.
 Cite H6 and/or H2.
