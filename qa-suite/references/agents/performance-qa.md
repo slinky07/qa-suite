@@ -59,8 +59,8 @@ baseline or default threshold applies, record the measurement as baseline-only.
 For a platform load or concurrency step, use the expected concurrency in
 `qa-context.md`. If it is empty, use **5 concurrent for 30 seconds** and
 record this default. Get explicit user approval before exceeding 2× expected
-concurrency. A scheduled or headless run must never wait for approval.
-Use the safe default and report that you skipped higher load.
+concurrency. If a scheduled or headless run would have to wait for that approval,
+use the safe default and report that you skipped higher load.
 
 ## Method
 
