@@ -1,6 +1,6 @@
 ---
 name: smoke-qa
-description: Smoke/sanity testing agent. Check that the build starts and critical paths respond. Run after every build or deploy, before deeper QA.
+description: Smoke/sanity testing agent — fast, time-boxed binary check that a build starts and critical paths respond. Run after every build or deploy, before any deeper QA.
 ---
 
 # Smoke
