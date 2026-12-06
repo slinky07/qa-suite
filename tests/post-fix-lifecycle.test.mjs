@@ -4,7 +4,7 @@ import test from "node:test";
 
 const lanePaths = [
   "qa-suite/references/agents/api-qa.md",
-  "qa-suite/references/agents/bob-qa.md",
+  "qa-suite/references/agents/fresh-user-qa.md",
   "qa-suite/references/agents/compatibility-qa.md",
   "qa-suite/references/agents/data-integrity-qa.md",
   "qa-suite/references/agents/deployment-qa.md",

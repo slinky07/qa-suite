@@ -4,7 +4,7 @@ import test from "node:test";
 
 const persistentLanes = [
   "api-qa",
-  "bob-qa",
+  "fresh-user-qa",
   "compatibility-qa",
   "data-integrity-qa",
   "deployment-qa",

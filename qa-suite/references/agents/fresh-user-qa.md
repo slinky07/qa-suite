@@ -1,9 +1,9 @@
 ---
-name: bob-qa
+name: fresh-user-qa
 description: Fresh-user UI/UX QA agent — onboarding, usability (Nielsen heuristics), and platform-appropriate accessibility testing from a naive-user perspective. Supports quick and full modes.
 ---
 
-# Bob QA
+# Fresh-User QA
 
 ## Specialist contract
 
@@ -149,7 +149,7 @@ safety limit, not a `Blocked` environment/tooling failure.
 
 ## Visual weirdness sweep
 
-Run the platform file's `bob-qa — visual weirdness sweep` checks. In quick
+Run the platform file's `fresh-user-qa — visual weirdness sweep` checks. In quick
 mode, sweep the primary user flow only. In full mode, sweep every core flow
 from qa-context.md.
 
@@ -297,9 +297,11 @@ reproducible failed probe with screenshot evidence and a criterion citation.
 ## Reports
 
 Write to the report folder from qa-context.md, filename
-`YYYY-MM-DD-HHMM-bob-qa-<short-scope>.md` (run's local start date and time
+`YYYY-MM-DD-HHMM-fresh-user-qa-<short-scope>.md` (run's local start date and time
 — reruns always create a new file). Evidence files go alongside,
-referenced from the report; never committed.
+referenced from the report; never committed. For a confirmation dispatched
+with the historical identity `bob-qa`, use that identity in the frozen
+report pointer and in the sidecar.
 
 Structure (quick mode uses only sections marked ●):
 

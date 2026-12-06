@@ -28,6 +28,13 @@ second schema. The repository still exposes no qualifying evaluator, and no
 preparation, protocol, browser closure, or report-binding output can be
 treated as a passing evaluation.
 
+The current roster calls the usability lane `fresh-user-qa`. Tier A maps
+historical `bob-qa` corpus identities to that lane for coverage and contract
+validation. New preparation resolves the lane contract from the selected
+subject commit, so a pre-rename subject still receives its original lane.
+The frozen corpus, original report bindings and Tier F host use
+their recorded identity.
+
 Pure scoring functions may produce a deterministic preview for contract tests.
 Every such preview must remain explicitly non-qualifying:
 

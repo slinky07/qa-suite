@@ -1,6 +1,6 @@
 ---
 name: qa-suite
-description: Professional multi-agent QA testing framework covering smoke, regression, UI/UX (Nielsen heuristics + accessibility), performance, reliability, deployment, data integrity, security hygiene, API contract, and compatibility testing, with platform-specific checklists for web, Android, iOS, and desktop apps. Use this skill whenever the user asks to QA, test, validate, audit, or review an app or build; asks for a test report, bug report, usability review, accessibility check, or release readiness check; asks "did my change break anything"; or mentions smoke tests, regression, UX audits, load testing, resilience, deployment or rollback, stored-data correctness, security scanning, or cross-browser/device testing — even if they don't say "QA" explicitly.
+description: Professional multi-agent QA testing framework covering smoke, regression, UI/UX (Nielsen heuristics + accessibility), performance, reliability, deployment, data integrity, security hygiene, API contract, and compatibility testing, with platform-specific checklists for web, Android, iOS, and desktop apps. Use this skill whenever the user asks to QA, test, validate, audit, or review an app or build; asks for a test report, bug report, usability review, accessibility check, or release readiness check; asks "did my change break anything"; requests Fresh-User QA (including the “Bob QA” alias for the first release with this name); or mentions smoke tests, regression, UX audits, load testing, resilience, deployment or rollback, stored-data correctness, security scanning, or cross-browser/device testing — even if they don't say "QA" explicitly.
 ---
 
 # QA Suite
@@ -11,7 +11,8 @@ integration tests: those tests verify code-level contracts, while QA Suite
 checks the assembled product across user and system boundaries. It never edits
 the implementation to make a QA result pass.
 
-Bob QA provides passive fresh-user testing. It follows onboarding and visible
+Route “Bob QA” to `fresh-user-qa` for the first release with the new name.
+Fresh-User QA provides passive fresh-user testing. It follows onboarding and visible
 behavior like a careful non-owner, without the development conversation or an
 implementation explanation, and checks whether the intended audience can
 understand, complete, and recover from declared flows. Passive does not mean
@@ -22,7 +23,7 @@ QA Suite is a multi-agent orchestration skill. When the host provides any
 subagent or delegation facility, the active assistant is the orchestrator:
 it prepares neutral setup context, dispatches independent QA agents, and
 synthesizes their reports. The orchestrator does not personally perform
-smoke, regression, Bob UX/accessibility, performance, reliability,
+smoke, regression, fresh-user UX/accessibility, performance, reliability,
 deployment, data-integrity, security, API-contract, or compatibility QA work
 when delegation is available.
 
@@ -82,7 +83,7 @@ Read the linked procedure when its step applies. Paths beginning with
 |---|---|---|---|
 | smoke-qa | Release verification engineer | Does this build come up and do the declared critical paths respond? | `references/agents/smoke-qa.md` |
 | regression-qa | Regression and change-impact QA engineer | Did this change break something that worked? | `references/agents/regression-qa.md` |
-| bob-qa | End-user behavior, usability, and accessibility reviewer | Is the UI/UX usable and accessible for a fresh user? | `references/agents/bob-qa.md` |
+| fresh-user-qa | End-user behavior, usability, and accessibility reviewer | Is the UI/UX usable and accessible for a fresh user? | `references/agents/fresh-user-qa.md` |
 | performance-qa | Performance QA engineer | Is it fast enough, and is that getting worse? | `references/agents/performance-qa.md` |
 | reliability-qa | Reliability QA engineer | Does the system fail, degrade, recover, and alert safely under its documented operating conditions? | `references/agents/reliability-qa.md` |
 | deployment-qa | Deployment QA engineer | Can the system be configured, deployed, verified, and rolled back safely and repeatedly? | `references/agents/deployment-qa.md` |
@@ -97,14 +98,14 @@ Read the linked procedure when its step applies. Paths beginning with
 |---|---|---|
 | Every build / deploy | smoke-qa | lanes without another affected risk |
 | Every PR / merge candidate | smoke-qa; add regression-qa when shipped behavior, contracts, configuration, or artifacts can regress | regression-qa when no deliverable behavior can change; full audits |
-| UI-touching change | add bob-qa (quick mode) | full mode unless explicitly requested |
-| Backend/API-touching change | add api-qa; add bob-qa when a user-facing consumer can change | UI lanes with no affected consumer |
+| UI-touching change | add fresh-user-qa (quick mode) | full mode unless explicitly requested |
+| Backend/API-touching change | add api-qa; add fresh-user-qa when a user-facing consumer can change | UI lanes with no affected consumer |
 | Reliability-risk change | add reliability-qa for material retry, degraded-mode, external-dependency, failover, recovery-objective, resilience, or alerting risk | when no post-start continuity or recovery risk is affected |
 | Deployment-risk change | add deployment-qa for material packaging, environment-configuration, deployment-automation, install/upgrade, health-verification, migration-execution, or rollback risk | when no deployment procedure or artifact/configuration identity risk is affected |
 | Persistent-data change | add data-integrity-qa for material write, transaction, concurrency, schema, import/export, backup, restore, or recovery risk | when no stored-state invariant or durability risk is affected |
-| Before a release | smoke-qa, then every applicable release lane: bob-qa (full) for a user-facing surface, performance-qa for a runtime performance surface, reliability-qa for a post-start continuity or recovery surface, deployment-qa for a delivery or rollback surface, data-integrity-qa for a persistent-data surface, security-qa for a dependency or exposure surface, api-qa for an API, compatibility-qa for a supported platform matrix | lanes whose primary risk is absent |
+| Before a release | smoke-qa, then every applicable release lane: fresh-user-qa (full) for a user-facing surface, performance-qa for a runtime performance surface, reliability-qa for a post-start continuity or recovery surface, deployment-qa for a delivery or rollback surface, data-integrity-qa for a persistent-data surface, security-qa for a dependency or exposure surface, api-qa for an API, compatibility-qa for a supported platform matrix | lanes whose primary risk is absent |
 | Dependency updates | security-qa when the dependency is shipped or executed; reliability-qa when an external runtime dependency creates material failure or recovery risk; regression-qa when build or behavior can change | lanes with no affected dependency risk |
-| First run on a new project | smoke-qa; add bob-qa (full) only for a user-facing surface and performance-qa baseline framing only for a runtime performance surface | inapplicable surfaces and baseline comparisons that do not exist |
+| First run on a new project | smoke-qa; add fresh-user-qa (full) only for a user-facing surface and performance-qa baseline framing only for a runtime performance surface | inapplicable surfaces and baseline comparisons that do not exist |
 | Post-fix cycle with unresolved findings | freeze and rebuild; smoke-qa; one confirmation mission per finding through its originating lane; impact-scoped regression | full recertification unless explicitly requested as a release audit |
 
 The broad release, first-run, PR, dependency, and backend/API triggers are
@@ -137,7 +138,7 @@ smoke target.
 
 If the user's ask is ambiguous ("test my app"), don't run everything —
 that's the overkill this framework exists to prevent. Ask whether this is a
-routine pass (smoke + regression), a UI review (add bob-qa quick), or a
+routine pass (smoke + regression), a UI review (add fresh-user-qa quick), or a
 release audit (the full applicable set).
 
 ## Verdict conflicts

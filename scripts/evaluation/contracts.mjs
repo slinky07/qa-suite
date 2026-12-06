@@ -19,7 +19,7 @@ const BOB_REPORT_PATH =
 
 export const SHIPPED_LANES = new Set([
   "api-qa",
-  "bob-qa",
+  "fresh-user-qa",
   "compatibility-qa",
   "data-integrity-qa",
   "deployment-qa",
@@ -29,6 +29,11 @@ export const SHIPPED_LANES = new Set([
   "security-qa",
   "smoke-qa",
 ]);
+// Frozen suites, closures and disclosures retain their recorded identity.
+export function currentLaneIdentity(lane) {
+  return lane === "bob-qa" ? "fresh-user-qa" : lane;
+}
+
 export const SEVERITIES = ["S1", "S2", "S3", "S4"];
 export const CASE_DISCLOSURE_PATH = "evaluation-case.json";
 
@@ -327,7 +332,7 @@ export function validateClosedCaseRun(value, label = "closed case run") {
     `${label}.controller_commit`,
     FULL_COMMIT,
   );
-  assertEnum(value.lane, SHIPPED_LANES, `${label}.lane`);
+  assertEnum(currentLaneIdentity(value.lane), SHIPPED_LANES, `${label}.lane`);
   assertString(value.node_version, `${label}.node_version`);
   assertString(value.run_id, `${label}.run_id`, RUN_ID);
   assertString(value.subject_commit, `${label}.subject_commit`, FULL_COMMIT);
@@ -712,7 +717,7 @@ export function validateCaseDisclosure(value) {
   assertVersion(value.schema_version, "case disclosure");
   assertString(value.run_id, "case disclosure.run_id", RUN_ID);
   assertString(value.case_id, "case disclosure.case_id", CASE_ID);
-  assertEnum(value.lane, SHIPPED_LANES, "case disclosure.lane");
+  assertEnum(currentLaneIdentity(value.lane), SHIPPED_LANES, "case disclosure.lane");
   if (value.mission !== "discovery") {
     throw new Error("case disclosure.mission must equal discovery");
   }
@@ -909,21 +914,21 @@ export function validateSuite(value) {
   assertExactKeys(value, ["cases", "id", "lane", "schema_version"], "suite");
   assertVersion(value.schema_version, "suite");
   assertString(value.id, "suite.id", SUITE_ID);
-  assertEnum(value.lane, SHIPPED_LANES, "suite.lane");
+  assertEnum(currentLaneIdentity(value.lane), SHIPPED_LANES, "suite.lane");
   assertArray(value.cases, "suite.cases", { minimum: 2 });
   value.cases.forEach((entry, index) =>
     validateSuiteCase(entry, `suite.cases[${index}]`),
   );
   for (const [index, entry] of value.cases.entries()) {
     const hasReportIdentifiers = Object.hasOwn(entry, "report_identifiers");
-    if (value.lane === "bob-qa" && !hasReportIdentifiers) {
+    if (currentLaneIdentity(value.lane) === "fresh-user-qa" && !hasReportIdentifiers) {
       throw new Error(
-        `suite.cases[${index}].report_identifiers is required for bob-qa`,
+        `suite.cases[${index}].report_identifiers is required for ${value.lane}`,
       );
     }
-    if (value.lane !== "bob-qa" && hasReportIdentifiers) {
+    if (currentLaneIdentity(value.lane) !== "fresh-user-qa" && hasReportIdentifiers) {
       throw new Error(
-        `suite.cases[${index}].report_identifiers is only supported for bob-qa`,
+        `suite.cases[${index}].report_identifiers is only supported for bob-qa or fresh-user-qa`,
       );
     }
   }
@@ -940,7 +945,7 @@ export function validateSuite(value) {
     value.cases.flatMap(({ oracle_commitments }) => oracle_commitments),
     "suite oracle commitments",
   );
-  if (value.lane === "bob-qa") {
+  if (currentLaneIdentity(value.lane) === "fresh-user-qa") {
     assertUnique(
       value.cases.map(
         ({ report_identifiers: identifiers }) => identifiers.surface_id,
@@ -1295,7 +1300,7 @@ export function validateOracle(value, suite, suiteCase, label = "oracle") {
     value.assertions.flows.map(({ id }) => id),
     `${label}.assertions flow IDs`,
   );
-  if (suite.lane === "bob-qa") {
+  if (currentLaneIdentity(suite.lane) === "fresh-user-qa") {
     const declaredFlowIds = suiteCase.report_identifiers.core_flow_ids;
     const oracleFlowIds = value.assertions.flows
       .map(({ id }) => id)
@@ -1324,7 +1329,7 @@ export function validateOracle(value, suite, suiteCase, label = "oracle") {
     ),
   );
   if (
-    suite.lane === "bob-qa" &&
+    currentLaneIdentity(suite.lane) === "fresh-user-qa" &&
     value.role === "adversarial" &&
     value.assertions.expected_defects[0].surface_id !==
       suiteCase.report_identifiers.surface_id
@@ -1366,7 +1371,7 @@ export function validateOracle(value, suite, suiteCase, label = "oracle") {
       `${label}.assertions.control_budget`,
     );
     if (
-      suite.lane === "bob-qa" &&
+      currentLaneIdentity(suite.lane) === "fresh-user-qa" &&
       (
         value.assertions.control_budget.surface_ids.length !== 1 ||
         value.assertions.control_budget.surface_ids[0] !==
@@ -1860,7 +1865,7 @@ export function validateNormalizedCase(value, suite, label = "normalized case") 
   if (!suite.cases.some(({ id }) => id === value.case_id)) {
     throw new Error(`${label}.case_id is absent from the suite`);
   }
-  if (value.lane !== suite.lane) {
+  if (currentLaneIdentity(value.lane) !== currentLaneIdentity(suite.lane)) {
     throw new Error(`${label}.lane does not match the suite`);
   }
   const suiteCase = suite.cases.find(({ id }) => id === value.case_id);

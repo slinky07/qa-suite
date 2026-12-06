@@ -623,6 +623,9 @@ test("materializes a full ledger without exposing unrelated components", async (
     .split("\n")
     .find((line) => JSON.parse(line).id === unrelated.id);
   assert.equal(candidateUnrelatedLine, originalUnrelatedLine);
+  const newFinding = candidateLedger.trimEnd().split("\n").map(JSON.parse).at(-1);
+  assert.equal(newFinding.lane, "fresh-user-qa");
+  assert.equal(newFinding.reports[0].lane, "bob-qa");
   assert.deepEqual(
     candidateLedger.trimEnd().split("\n").map(JSON.parse).map(({ id }) => id),
     [matching.id, unrelated.id, stableFindingId],

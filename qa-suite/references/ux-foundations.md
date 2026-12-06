@@ -1,6 +1,6 @@
 # UX Foundations for IA Interpretation
 
-This appendix is optional interpretive material for Bob QA. It can help name
+This appendix is optional interpretive material for Fresh-User QA. It can help name
 or explain an information-architecture failure that a defined probe has
 already demonstrated; it is not a new mandatory oracle.
 

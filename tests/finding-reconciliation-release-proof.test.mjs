@@ -141,9 +141,9 @@ function proposal() {
 
 async function writeFrozenLaneOutput(repository, runId) {
   const candidate = git(repository, "rev-parse", "HEAD");
-  const reportPath = "QA/2026-08-07-0300-bob-qa-host-parity.md";
+  const reportPath = "QA/2026-08-07-0300-fresh-user-qa-host-parity.md";
   const sidecarPath = `${reportPath.slice(0, -3)}.proposals.json`;
-  const report = "# Go with findings — Bob QA: host parity\n\nSynthetic immutable evidence.\n";
+  const report = "# Go with findings — Fresh-User QA: host parity\n\nSynthetic immutable evidence.\n";
   const executionId = "bob-host-parity";
   await mkdir(join(repository, "QA"), { recursive: true });
   await writeFile(join(repository, reportPath), report);
@@ -155,7 +155,7 @@ async function writeFrozenLaneOutput(repository, runId) {
       run_id: runId,
       execution_id: executionId,
       candidate: { kind: "git-commit", value: candidate },
-      lane: "bob-qa",
+      lane: "fresh-user-qa",
       report: { path: reportPath, sha256: sha256(report) },
       proposals: [proposal()],
     }),
@@ -171,7 +171,7 @@ async function writeFrozenLaneOutput(repository, runId) {
       frozen_at: fixedTimestamp,
       selected_executions: [{
         execution_id: executionId,
-        lane: "bob-qa",
+        lane: "fresh-user-qa",
         report_pointer: reportPath,
         sidecar_pointer: sidecarPath,
       }],

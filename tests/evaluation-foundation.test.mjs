@@ -329,6 +329,15 @@ function previewFixture(lane = "bob-qa") {
   return { normalizedCases, oracles, suite };
 }
 
+test("the current fresh-user identity uses the frozen suite's report identifiers", () => {
+  const frozen = suiteFixture();
+  const current = { ...frozen, lane: "fresh-user-qa" };
+  assert.doesNotThrow(() => validateSuite(current));
+  const invalid = structuredClone(current);
+  delete invalid.cases[0].report_identifiers;
+  assert.throws(() => validateSuite(invalid), /report_identifiers is required/);
+});
+
 test("Bob machine lane results use only the selected report identifiers", () => {
   const valid = specialistResult();
   assert.equal(

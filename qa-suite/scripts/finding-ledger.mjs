@@ -43,8 +43,9 @@ const LEGACY_LANES = [
   "api-qa",
   "compatibility-qa",
 ];
-const SHIPPED_LANES = [
+const V2_LANE_IDENTITIES = [
   ...LEGACY_LANES,
+  "fresh-user-qa",
   "reliability-qa",
   "deployment-qa",
   "data-integrity-qa",
@@ -168,13 +169,13 @@ export function validateSchemaContract(schema) {
     [schema.properties?.lane, "schema lane"],
     [schema.$defs?.report_pointer?.properties?.lane, "schema report lane"],
   ];
-  const acceptedLanes = schemaVersion === 1 ? LEGACY_LANES : SHIPPED_LANES;
+  const acceptedLanes = schemaVersion === 1 ? LEGACY_LANES : V2_LANE_IDENTITIES;
   for (const [contract, label] of laneContracts) {
     if (!contract) throw new Error(`${label} contract is missing`);
     for (const lane of acceptedLanes) {
       assertSchemaValue(lane, contract, schema, label);
     }
-    for (const lane of SHIPPED_LANES.filter(
+    for (const lane of V2_LANE_IDENTITIES.filter(
       (candidate) => !acceptedLanes.includes(candidate),
     )) {
       try {

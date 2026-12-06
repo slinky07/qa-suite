@@ -4,7 +4,7 @@ import test from "node:test";
 
 const lanePaths = [
   "qa-suite/references/agents/api-qa.md",
-  "qa-suite/references/agents/bob-qa.md",
+  "qa-suite/references/agents/fresh-user-qa.md",
   "qa-suite/references/agents/compatibility-qa.md",
   "qa-suite/references/agents/data-integrity-qa.md",
   "qa-suite/references/agents/deployment-qa.md",
@@ -336,7 +336,7 @@ test("every shipped lane declares a numeric time box", async () => {
     }
   }
 
-  const bob = lanes.find(({ path }) => path.endsWith("/bob-qa.md")).markdown;
+  const bob = lanes.find(({ path }) => path.endsWith("/fresh-user-qa.md")).markdown;
   assert.match(extractSection(bob, "## Time box"), /15-minute.*60-minute/s);
 
   const skill = await readRepositoryFile("qa-suite/references/lane-dispatch.md");
@@ -354,9 +354,15 @@ test("every shipped lane declares a numeric time box", async () => {
   );
 });
 
-test("Bob preserves an IA-01 task-boundary failure through execution", async () => {
+test("the one-release Bob QA invocation selects the current lane", async () => {
+  const skill = await readRepositoryFile("qa-suite/SKILL.md");
+  assert.match(skill.split("---")[1], /Bob QA/);
+  assert.match(skill, /Route “Bob QA” to `fresh-user-qa` for the first release/);
+});
+
+test("Fresh-User QA preserves an IA-01 task-boundary failure through execution", async () => {
   const bob = await readRepositoryFile(
-    "qa-suite/references/agents/bob-qa.md",
+    "qa-suite/references/agents/fresh-user-qa.md",
   );
   const reasoning = extractSection(
     bob,

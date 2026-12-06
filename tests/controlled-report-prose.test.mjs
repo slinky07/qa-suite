@@ -4,7 +4,7 @@ import test from "node:test";
 
 const lanePaths = [
   "qa-suite/references/agents/api-qa.md",
-  "qa-suite/references/agents/bob-qa.md",
+  "qa-suite/references/agents/fresh-user-qa.md",
   "qa-suite/references/agents/compatibility-qa.md",
   "qa-suite/references/agents/data-integrity-qa.md",
   "qa-suite/references/agents/deployment-qa.md",
@@ -164,7 +164,7 @@ test("lane report schemas defer to the central rule and avoid open-ended narrati
   );
 
   const bob =
-    lanes[lanePaths.indexOf("qa-suite/references/agents/bob-qa.md")];
+    lanes[lanePaths.indexOf("qa-suite/references/agents/fresh-user-qa.md")];
   const bobReports = normalizeWhitespace(extractSection(bob, "## Reports"));
   assert.doesNotMatch(bob, /fold them into the onboarding narrative/);
   assert.doesNotMatch(bobReports, /Narrative allowed here/);

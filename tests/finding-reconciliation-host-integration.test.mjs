@@ -8,7 +8,7 @@ function repositoryFile(path) {
 
 const persistentLanes = [
   "api-qa",
-  "bob-qa",
+  "fresh-user-qa",
   "compatibility-qa",
   "data-integrity-qa",
   "deployment-qa",

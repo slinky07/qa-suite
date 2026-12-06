@@ -57,6 +57,14 @@ a confirmation lane. Follow [Verbatim dispatch](lane-dispatch.md#verbatim-dispat
 - original actual result; and
 - recorded evidence reference.
 
+For a historical `bob-qa` finding, dispatch the current `fresh-user-qa`
+agent with its current contract. Freeze `bob-qa` as the confirmation
+execution's lane. Keep that exact identity in the report pointer, sidecar,
+and provenance. Match the existing ledger ID. A separately discovered
+finding gets the current owning identity, `fresh-user-qa`. If that requires
+migrating a version-1 ledger, use the explicit migration procedure and
+start a new reconciliation run against the migrated ledger.
+
 When the originating identity is temporary, resolve that exact historical ID
 before dispatch. If it is missing, record `Blocked — missing temporary
 specialist <exact-id>`, leave lifecycle state unchanged, and never substitute

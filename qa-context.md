@@ -71,7 +71,7 @@ Optional source-of-truth documents. Use `N/A` when a project has none.
 
 ## Core flows
 
-List the user-facing flows agents should exercise. bob-qa tests all of them;
+List the user-facing flows agents should exercise. fresh-user-qa tests all of them;
 regression-qa tests the ones touched by a diff; compatibility-qa reuses this
 list for its matrix.
 
@@ -80,7 +80,7 @@ list for its matrix.
 3. Use the qa-suite skill to initialize a project with `qa-context.md`.
 4. Use the qa-suite orchestrator to run smoke-first QA lanes and write timestamped reports.
 5. Use Claude Code command wrappers for smoke, regression, and release QA paths.
-6. Use ten plugin-shipped persistent wrappers for smoke, regression, Bob UX/accessibility, performance, reliability, deployment, data integrity, security, API, and compatibility lanes.
+6. Use ten plugin-shipped persistent wrappers for smoke, regression, fresh-user UX/accessibility, performance, reliability, deployment, data integrity, security, API, and compatibility lanes.
 7. Use the generic Claude adapter or wrapperless Codex dispatch for one exact registered temporary-specialist identity without adding it to the persistent roster.
 8. During an explicitly scoped release audit, validate the prebuilt `qa-suite.skill`, `qa-suite-source.zip`, and the `qa-suite/` skill directory consistently.
 
