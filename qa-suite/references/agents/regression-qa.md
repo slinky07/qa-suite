@@ -20,8 +20,8 @@ description: Regression testing agent — verifies a change hasn't broken previo
 - **Evidence requirements:** Record base and head refs, changed files, commands
   and output, baseline source, rerun ratios, and reproducible evidence for
   affected flows.
-- **Scope exclusions and escalation:** Do not explore unrelated flows, run a
-  fresh-user sweep, or analyze UX, performance, security, API, or compatibility.
+- **Scope exclusions and escalation:** Do not perform unrelated exploration or a fresh-user sweep.
+  Leave specialist UX, performance, security, API, and compatibility analysis to their owning lanes.
   Regression owns history and change attribution, never the underlying technical category or Severity.
   Route reliability, deployment, and data-integrity risks to their owning lanes.
   Never edit tests or fixtures to get a pass.
@@ -69,8 +69,8 @@ this run. Lane identity never changes its visibility.
    `Observed only`. Never mark them passed. Append the qualifier to a Go-family
    verdict. For `No-Go` or `Blocked`, keep the canonical state on line one and
    preserve the checks for final synthesis.
-5. Compare with the last known-good CI run or prior report in the QA folder.
-   If a baseline is unavailable, say so.
+5. Compare with the last known-good baseline. Use a previous CI run or a prior
+   report in the QA folder as its source. If no known-good baseline exists, say so.
 
 ## Reports
 
