@@ -35,8 +35,9 @@ Keep the task topic in the scope. For example, the title for `fresh-user-qa` is
 agent and title and preserve the historical finding identity in the manifest.
 
 - On Claude Code use the registered `qa-suite:<lane-id>` agent type and its
-  formal title as the Agent tool's `description`. An existing generated
-  project smoke agent uses the same `Smoke QA` description.
+  formal title as the Agent tool's `description`. With the guard enabled,
+  use the plugin's smoke agent or a fresh generic child for orchestrated smoke.
+  Project-specific smoke profiles remain available for direct invocation.
 - On Codex select the registered lane's `agent_type` when the tool exposes
   it. Each profile has the lane ID as its name and the formal title as its only
   nickname. On v2 set `task_name` to the lane ID with underscores, such as
@@ -49,9 +50,18 @@ agent and title and preserve the historical finding identity in the manifest.
 - In single-session fallback, label each lane with its formal title and lane ID.
   A registered temporary specialist uses its exact resolved registry identity.
 
-Begin a persistent-lane dispatch with `QA-Suite lane: <lane-id>` and give it
-only its own `references/agents/<lane-id>.md` contract. This routing label
-also identifies the lane when the optional host spawn guard is enabled.
+Start a persistent-lane prompt with a one-line routing header, then a blank
+line and the neutral dispatch envelope. List precisely one lane assignment.
+For example, begin a Smoke QA prompt with this line:
+
+```text
+QA-Suite dispatch: [{"lane":"smoke-qa","contract":"references/agents/smoke-qa.md"}]
+```
+
+Resolve the contract from the installed skill. Only this header assigns the
+lane and contract. Verbatim scope in the body can mention other files.
+For older packets, the guard also recognizes a leading standalone instruction
+such as `Read references/agents/smoke-qa.md`.
 
 ### Specialist dispatch envelope
 

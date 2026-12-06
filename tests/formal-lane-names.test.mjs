@@ -26,7 +26,10 @@ function runHook(payload, enabled = "1") {
 }
 
 const lane = "fresh-user-qa";
-const contract = `Read qa-suite/references/agents/${lane}.md`;
+const assignment = id => ({ lane: id, contract: `references/agents/${id}.md` });
+const dispatch = (assignments, scope = "Exercise the first-run settings.") =>
+  `QA-Suite dispatch: ${JSON.stringify(assignments)}\n\n${scope}`;
+const contract = dispatch([assignment(lane)]);
 const claude = (input) => ({ hook_event_name: "PreToolUse", tool_name: "Agent", tool_input: {
   subagent_type: `qa-suite:${lane}`, description: names[lane], prompt: contract, ...input,
 } });
@@ -58,7 +61,9 @@ test("the shipped plugin hook accepts named and correctly labeled generic lanes 
   assert.equal(runHook(codex({ task_name: undefined })), undefined);
   assert.equal(runHook(codex({ agent_type: undefined })), undefined);
   assert.equal(runHook(claude({ subagent_type: "general-purpose" })), undefined);
-  assert.equal(runHook(claude({ subagent_type: "example-smoke-qa", description: "Smoke QA", prompt: "Read references/agents/smoke-qa.md." })), undefined);
+  const smoke = dispatch([assignment("smoke-qa")]);
+  assert.equal(runHook(claude({ subagent_type: "qa-suite:smoke-qa", description: "Smoke QA", prompt: smoke })), undefined);
+  assert.equal(runHook(codex({ agent_type: "default", task_name: "smoke_qa", message: smoke })), undefined);
 });
 
 test("the guard rejects wrong labels, wrong agents and combined contracts on both hosts", () => {
@@ -66,11 +71,12 @@ test("the guard rejects wrong labels, wrong agents and combined contracts on bot
   assert.match(runHook(codex({ task_name: "check_settings" })), /fresh_user_qa/);
   assert.match(runHook(claude({ subagent_type: "other:smoke-qa" })), /matching agent/);
   assert.match(runHook(codex({ agent_type: "explorer" })), /matching agent/);
-  const both = `${contract} and references/agents/api-qa.md`;
+  const both = dispatch([assignment(lane), assignment("api-qa")]);
   assert.match(runHook(claude({ prompt: both })), /each QA lane/);
   assert.match(runHook(codex({ message: undefined, items: [{ type: "text", text: both }] })), /each QA lane/);
-  assert.match(runHook(codex({ message: `QA-Suite lane: api-qa\n${contract}` })), /each QA lane/);
-  assert.match(runHook(codex({ agent_type: undefined, message: "QA-Suite lane: fresh-user-qa" })), /contract path/);
+  const mismatched = dispatch([{ lane, contract: "references/agents/api-qa.md" }]);
+  assert.match(runHook(codex({ message: mismatched })), /contract path/);
+  assert.match(runHook(codex({ agent_type: undefined, message: "Implement the change" })), /dispatch header/);
 });
 
 test("the guard is opt-in, skips other spawns and fails open on unreadable input", () => {
@@ -81,4 +87,33 @@ test("the guard is opt-in, skips other spawns and fails open on unreadable input
   assert.equal(runHook({ hook_event_name: "PostToolUse", tool_name: "Agent", tool_input: {} }), undefined);
   assert.equal(runHook(claude({ subagent_type: "Explore", description: "Plan QA work", prompt: "Review smoke-qa and api-qa changes" })), undefined);
   assert.equal(runHook(codex({ agent_type: "worker", task_name: "refactor", message: "Implement the feature" })), undefined);
+});
+
+test("quoted contracts in verbatim scope never assign another lane", () => {
+  const scope = 'Verbatim user scope: Compare references/agents/fresh-user-qa.md with references/agents/api-qa.md.';
+  const packet = dispatch([assignment(lane)], scope);
+  assert.equal(runHook(claude({ prompt: packet })), undefined);
+  assert.equal(runHook(codex({ message: packet })), undefined);
+  assert.equal(runHook(claude({ subagent_type: "Explore", description: "Review docs", prompt: scope })), undefined);
+  assert.equal(runHook(codex({ agent_type: "worker", task_name: "review_docs", message: scope })), undefined);
+});
+
+test("a smoke-like custom role cannot claim the persistent smoke assignment", () => {
+  const packet = dispatch([assignment("smoke-qa")]);
+  assert.match(runHook(claude({ subagent_type: "unrelated-smoke-qa", description: "Smoke QA", prompt: packet })), /matching agent/);
+  assert.match(runHook(codex({ agent_type: "unrelated-smoke-qa", task_name: "smoke_qa", message: packet })), /matching agent/);
+});
+
+test("legacy leading assignments enforce lane identity without interpreting quoted scope", () => {
+  const one = "Read references/agents/api-qa.md";
+  assert.match(runHook(codex({ agent_type: "explorer", task_name: "settings", message: one })), /matching agent/);
+  assert.match(runHook(claude({ subagent_type: "Explore", description: "settings", prompt: one })), /matching agent/);
+  assert.match(runHook(codex({ agent_type: undefined, task_name: "settings", message: one })), /Label/);
+  assert.match(runHook(claude({ subagent_type: "general-purpose", description: "settings", prompt: one })), /Label/);
+  const two = one + " and references/agents/smoke-qa.md.";
+  assert.match(runHook(codex({ agent_type: "api-qa", task_name: "api_qa", message: two })), /each QA lane/);
+  assert.match(runHook(claude({ subagent_type: "qa-suite:api-qa", description: "API QA", prompt: two })), /each QA lane/);
+  const scoped = one + "\n\nCompare the summary with references/agents/smoke-qa.md.";
+  assert.equal(runHook(codex({ agent_type: "api-qa", task_name: "api_qa", message: scoped })), undefined);
+  assert.equal(runHook(claude({ subagent_type: "qa-suite:api-qa", description: "API QA", prompt: scoped })), undefined);
 });
