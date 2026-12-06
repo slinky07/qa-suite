@@ -3,13 +3,16 @@ import { parseJsonStrict, validateJsonDocument } from "./lib/json-contract.mjs";
 
 function hasSkipApproval(check) {
   const approval = check.approval;
-  return Boolean(approval?.owner?.trim() && approval.date?.trim() && approval.reason?.trim());
+  if (!approval?.owner?.trim() || !approval.reason?.trim()) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(approval.date ?? "")) return false;
+  const parsed = new Date(approval.date + "T00:00:00Z");
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === approval.date;
 }
 
 function exitCode({ verdict, checks }) {
   if (verdict === null) return 64;
   const noLaneResult = checks.every((check) => check.state === "skipped");
-  if (verdict === "Blocked" && noLaneResult) return 64;
+  if (verdict === "Blocked") return noLaneResult ? 64 : 1;
   if (verdict === "No-Go" || checks.some((check) => check.state === "fail")) return 2;
   if (verdict !== "Go" || noLaneResult) return 1;
   const incomplete = checks.some((check) => {

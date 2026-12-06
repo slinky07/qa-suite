@@ -43,6 +43,7 @@ test("maps canonical verdicts and effective lane severity after risk acceptance"
   gate("Blocked", [skipped], 64);
   gate("Blocked", [], 64);
   gate("Blocked", [pass, skipped], 1);
+  gate("Blocked", [failure, skipped], 1);
 });
 
 test("incomplete coverage and required, optional and unapproved skips retain their reasons", () => {
@@ -52,6 +53,8 @@ test("incomplete coverage and required, optional and unapproved skips retain the
   gate("Go", [pass, { ...optional, approval }], 0);
   assert.match(gate("Go", [pass, optional], 1), /Owner approval is incomplete/);
   gate("Go", [pass, { ...optional, approval: { ...approval, owner: " " } }], 1);
+  gate("Go", [pass, { ...optional, approval: { ...approval, date: "not recorded" } }], 1);
+  gate("Go", [pass, { ...optional, approval: { ...approval, date: "2026-02-31" } }], 1);
   gate("Go", [{ ...optional, approval }], 1);
 });
 
