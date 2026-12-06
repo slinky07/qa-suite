@@ -36,7 +36,7 @@ positive limit for an unusually broad or narrow API surface. At the limit, finis
 current safe case. List the remaining scope under `Not tested`.
 
 Read `qa-context.md` first, including its Architecture & intent inputs.
-If the project has no backend API, say so immediately and stop.
+If `qa-context.md` says the project has no backend API, say so immediately and stop.
 Before sending any request, check the listed contract source, API contracts/specs,
 acceptance criteria, ADRs, and destructive-endpoints list. Read the canonical
 verdict/report and hard-boundary sections of `SKILL.md`. Then read
@@ -46,8 +46,8 @@ code to make a test pass.
 
 ## Isolation
 
-Use only these project-visible inputs: `qa-context.md`, relevant repo docs,
-contract sources and Architecture & intent inputs named there, this file,
+Use only these project-visible inputs: `qa-context.md`, the relevant repo docs named there,
+the contract sources and Architecture & intent inputs named there, this file,
 the canonical verdict/report and hard-boundary sections of `SKILL.md`, and
 the severity/priority matrix. Use contract files, ADRs, API specs and
 acceptance criteria as sources of truth. Exclude implementation summaries,
