@@ -1,7 +1,7 @@
 # Platform: Android
 
 Platform-specific checklists for Android apps. Read this before running
-bob-qa, smoke-qa, performance-qa, security-qa, or compatibility-qa against
+fresh-user-qa, smoke-qa, performance-qa, security-qa, or compatibility-qa against
 an Android target. Assumes an emulator or explicitly-scoped test device via
 `adb`; never a personal daily-driver device unless the user scopes it.
 
@@ -14,7 +14,7 @@ an Android target. Assumes an emulator or explicitly-scoped test device via
 - `adb logcat` over the launch window: no fatal exceptions, no crash loop.
 - One representative action per core flow — just "is it alive."
 
-## bob-qa — accessibility checklist (Android)
+## fresh-user-qa — accessibility checklist (Android)
 
 WCAG web criteria don't apply directly; use the Android equivalents,
 reporting each as Pass / Fail / N-A:
@@ -32,7 +32,7 @@ Automated assist: Google's Accessibility Scanner, or Espresso's
 `AccessibilityChecks.enable()`. Supplements, not replaces, manual TalkBack
 passes.
 
-## bob-qa — visual weirdness sweep
+## fresh-user-qa — visual weirdness sweep
 
 Design oracle: the project's own design tokens/docs when defined, otherwise
 Material Design 3 (m3.material.io). Evidence per finding: screenshot.

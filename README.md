@@ -14,9 +14,9 @@ contracts quickly and repeatably. QA-Suite exercises the assembled product
 through scoped user and system boundaries, then reports evidence. It does not
 edit the implementation to make a result pass.
 
-### Fresh-user QA
+### Fresh-User QA
 
-Bob QA follows onboarding and the visible interface like a careful non-owner.
+Fresh-User QA follows onboarding and the visible interface like a careful non-owner.
 It starts without the development conversation or implementation explanation,
 then asks whether the intended audience can understand, complete, and recover
 from the declared flows. "Passive" means the tester does not compensate for
@@ -40,7 +40,7 @@ separate, explicit user request.
 | Need | Ask | What runs |
 |---|---|---|
 | Routine confidence after a build or change | `run smoke QA` or `did this change break anything` | Smoke first, then impact-scoped regression when shipped behavior can change |
-| UI or fresh-user review | `run Bob QA quick mode on the changed UI` | Smoke first, then Bob on the primary user flow; request full mode for a broader audit |
+| UI or fresh-user review | `run Fresh-User QA quick mode on the changed UI` | Smoke first, then Fresh-User QA on the primary user flow; request full mode for a broader audit |
 | Release readiness | `full release audit` | Smoke first, then every lane applicable to the product's real surfaces |
 
 See [Usage](#usage) for the full trigger matrix and
@@ -151,7 +151,7 @@ Trigger qa-suite in natural language:
 run smoke QA
 did this change break anything
 full release audit
-run Bob QA quick mode on the changed UI
+run Fresh-User QA quick mode on the changed UI
 check API contract behavior
 baseline performance for this project
 test deterministic failure and recovery behavior
@@ -165,14 +165,14 @@ When the request is unclear, qa-suite asks whether this is a routine pass, UI re
 |---|---|---|
 | Every build / deploy | `smoke-qa` | lanes without another affected risk |
 | Every PR / merge candidate | `smoke-qa`; add `regression-qa` when shipped behavior, contracts, configuration, or artifacts can regress | `regression-qa` when no deliverable behavior can change; full audits |
-| UI-touching change | add `bob-qa` (quick mode) | full mode unless explicitly requested |
-| Backend/API-touching change | add `api-qa`; add `bob-qa` when a user-facing consumer can change | UI lanes with no affected consumer |
+| UI-touching change | add `fresh-user-qa` (quick mode) | full mode unless explicitly requested |
+| Backend/API-touching change | add `api-qa`; add `fresh-user-qa` when a user-facing consumer can change | UI lanes with no affected consumer |
 | Reliability-risk change | add `reliability-qa` for material retry, degraded-mode, external-dependency, failover, recovery-objective, resilience, or alerting risk | when no post-start continuity or recovery risk is affected |
 | Deployment-risk change | add `deployment-qa` for material packaging, environment-configuration, deployment-automation, install/upgrade, health-verification, migration-execution, or rollback risk | when no deployment procedure or artifact/configuration identity risk is affected |
 | Persistent-data change | add `data-integrity-qa` for material write, transaction, concurrency, schema, import/export, backup, restore, or recovery risk | when no stored-state invariant or durability risk is affected |
-| Before a release | `smoke-qa`, then every applicable release lane: `bob-qa` (full) for a user-facing surface, `performance-qa` for a runtime performance surface, `reliability-qa` for a post-start continuity or recovery surface, `deployment-qa` for a delivery or rollback surface, `data-integrity-qa` for a persistent-data surface, `security-qa` for a dependency or exposure surface, `api-qa` for an API, `compatibility-qa` for a supported platform matrix | lanes whose primary risk is absent |
+| Before a release | `smoke-qa`, then every applicable release lane: `fresh-user-qa` (full) for a user-facing surface, `performance-qa` for a runtime performance surface, `reliability-qa` for a post-start continuity or recovery surface, `deployment-qa` for a delivery or rollback surface, `data-integrity-qa` for a persistent-data surface, `security-qa` for a dependency or exposure surface, `api-qa` for an API, `compatibility-qa` for a supported platform matrix | lanes whose primary risk is absent |
 | Dependency updates | `security-qa` when the dependency is shipped or executed; `reliability-qa` when an external runtime dependency creates material failure or recovery risk; `regression-qa` when build or behavior can change | lanes with no affected dependency risk |
-| First run on a new project | `smoke-qa`; add `bob-qa` (full) only for a user-facing surface and `performance-qa` baseline framing only for a runtime performance surface | inapplicable surfaces and baseline comparisons that do not exist |
+| First run on a new project | `smoke-qa`; add `fresh-user-qa` (full) only for a user-facing surface and `performance-qa` baseline framing only for a runtime performance surface | inapplicable surfaces and baseline comparisons that do not exist |
 | Post-fix cycle with unresolved findings | freeze and rebuild; `smoke-qa`; one confirmation mission per finding through its originating lane; impact-scoped regression | full recertification unless explicitly requested as a release audit |
 
 The broad release, first-run, PR, dependency, and backend/API triggers are impact-scoped. A full release audit means every applicable lane, not every lane regardless of the project's surfaces.
@@ -226,7 +226,7 @@ and evidence outrank the role title.
 The orchestrator prepares neutral setup context, chooses the lanes, freezes the
 dispatch, enforces smoke-first order, stops deeper QA when smoke is `No-Go` or
 `Blocked`, completes programmatic reconciliation, and synthesizes the final
-result. It does not personally perform `smoke-qa`, `regression-qa`, `bob-qa`,
+result. It does not personally perform `smoke-qa`, `regression-qa`, `fresh-user-qa`,
 `performance-qa`, `reliability-qa`, `deployment-qa`, `data-integrity-qa`,
 `security-qa`, `api-qa`, or `compatibility-qa` work when subagents are
 available.
@@ -244,7 +244,7 @@ the run-specific rationale. Direct generic invocation, an incomplete envelope,
 failed exact resolution, identity digest drift, or unconstrained scope is
 refused before project inspection.
 
-Each QA subagent receives only project-visible context: `qa-context.md`, relevant repo docs named there, the matching platform checklist, its own lane instructions, the severity/priority matrix when applicable, the report folder, and the user's scoped QA request. Subagents do not inherit the implementation agent's prior context, conversation history, memory, unstated assumptions, or explanation of how the feature should work. `bob-qa` is especially isolated so it can keep a fresh-user mindset; `smoke-qa` is independent evidence, not orchestrator self-certification.
+Each QA subagent receives only project-visible context: `qa-context.md`, relevant repo docs named there, the matching platform checklist, its own lane instructions, the severity/priority matrix when applicable, the report folder, and the user's scoped QA request. Subagents do not inherit the implementation agent's prior context, conversation history, memory, unstated assumptions, or explanation of how the feature should work. `fresh-user-qa` is especially isolated so it can keep a fresh-user mindset; `smoke-qa` is independent evidence, not orchestrator self-certification.
 
 Every lane also receives identical host-neutral reconciliation transport:
 protocol version, run ID, execution ID, candidate object, exact report and
@@ -322,7 +322,7 @@ requires a later explicit user request.
 
 In Codex Desktop, Codex CLI, and the Codex IDE extension, qa-suite should run as a root-orchestrated subagent workflow: the main task reads the skill, selects lanes, runs `smoke-qa` first as one child subagent, and then dispatches one direct child subagent for each remaining selected lane only after a Go-family smoke verdict.
 
-Codex skill instructions can request delegation, so qa-suite does not need separate Codex custom-agent files to enforce this rule. If the active Codex tool offers a way to fork or inherit the current conversation context, leave it off for QA lanes. Each QA subagent should start from a fresh, self-contained prompt containing only project-visible context and its own lane instructions. This keeps Bob fresh, keeps smoke independent, and avoids turning the implementation agent's prior reasoning into QA evidence.
+Codex skill instructions can request delegation, so qa-suite does not need separate Codex custom-agent files to enforce this rule. If the active Codex tool offers a way to fork or inherit the current conversation context, leave it off for QA lanes. Each QA subagent should start from a fresh, self-contained prompt containing only project-visible context and its own lane instructions. This preserves the fresh-user perspective, keeps smoke independent, and avoids turning the implementation agent's prior reasoning into QA evidence.
 
 Codex subagents inherit the parent task's sandbox and permission mode. Choose
 the parent permission mode before dispatch and keep QA subagents read-only
@@ -366,7 +366,7 @@ ledger reconciliation.
 |---|---|---|
 | `smoke-qa` | Release verification engineer | Does this build come up and do the declared critical paths respond? |
 | `regression-qa` | Regression and change-impact QA engineer | Did this change break something that worked? |
-| `bob-qa` | End-user behavior, usability, and accessibility reviewer | Is the UI/UX usable and accessible for a fresh user? |
+| `fresh-user-qa` | End-user behavior, usability, and accessibility reviewer | Is the UI/UX usable and accessible for a fresh user? |
 | `performance-qa` | Performance QA engineer | Is it fast enough, and is that getting worse? |
 | `reliability-qa` | Reliability QA engineer | Does the system fail, degrade, recover, and alert safely under its documented operating conditions? |
 | `deployment-qa` | Deployment QA engineer | Can the system be configured, deployed, verified, and rolled back safely and repeatedly? |
@@ -402,6 +402,11 @@ Compatibility claims are made only for combinations that were actually run. Emul
 * Valid human-accepted risks are excluded during final synthesis; then the most conservative verdict wins. A Go only means nothing failed in that agent’s lane.
 
 ## Release Notes
+
+Unreleased
+
+* Renames the usability and accessibility lane to Fresh-User QA (`fresh-user-qa`). The first release with the new name accepts “Bob QA” as an invocation alias. Historical finding IDs, lane identities and report pointers remain valid.
+
 
 `v1.6.0`:
 

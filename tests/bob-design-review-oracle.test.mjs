@@ -27,14 +27,14 @@ test("every qa-context surface exposes approved design reviews as an intent inpu
 });
 
 test("Bob treats approved design reviews as level-one stated intent", async () => {
-  const bob = flat(await read("qa-suite/references/agents/bob-qa.md"));
+  const bob = flat(await read("qa-suite/references/agents/fresh-user-qa.md"));
   assert.match(bob, /1\. Project Architecture & intent inputs: design docs, approved design reviews,/);
   assert.match(bob, /Treat ADRs, design docs, approved design reviews,/);
   assert.match(bob, /stated-intent docs \(design docs, approved design reviews, ADRs, acceptance criteria\) are fair game/);
 });
 
 test("Bob gates, scopes, and isolates design-review oracles", async () => {
-  const rules = flat(section(await read("qa-suite/references/agents/bob-qa.md"), "### Approved design reviews"));
+  const rules = flat(section(await read("qa-suite/references/agents/fresh-user-qa.md"), "### Approved design reviews"));
   const required = [
     "only when its status is `Approved` or `Approved with fixes`",
     "A draft, a proposal, or a `Not approved` review is not an oracle",

@@ -1,6 +1,6 @@
 # Platform: Web
 
-Platform-specific checklists for web apps. Read this before running bob-qa,
+Platform-specific checklists for web apps. Read this before running fresh-user-qa,
 smoke-qa, performance-qa, security-qa, or compatibility-qa against a web
 target. Each section plugs into the correspondingly named agent.
 
@@ -13,7 +13,7 @@ target. Each section plugs into the correspondingly named agent.
   white screen.
 - Browser load (if tooling available): no console errors on initial load.
 
-## bob-qa — accessibility checklist (WCAG 2.2 Level AA)
+## fresh-user-qa — accessibility checklist (WCAG 2.2 Level AA)
 
 Spot-check at minimum, reporting each as Pass / Fail / N-A with the
 criterion number:
@@ -30,7 +30,7 @@ Automated assist where available: axe-core, Lighthouse accessibility audit,
 pa11y. Automated results supplement — they don't replace — the manual
 keyboard and focus checks.
 
-## bob-qa — visual weirdness sweep
+## fresh-user-qa — visual weirdness sweep
 
 Design oracle: the project's own design tokens/docs when defined, otherwise
 WCAG 2.2 AA + Nielsen H4/H8 for consistency; no single vendor system is

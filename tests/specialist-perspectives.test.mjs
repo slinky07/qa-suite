@@ -17,7 +17,7 @@ const laneDefinitions = [
     question: "Did this change break something that worked?",
   },
   {
-    name: "bob-qa",
+    name: "fresh-user-qa",
     perspective: "End-user behavior, usability, and accessibility reviewer",
     contractPattern: /end-user behavior, usability, and\s+accessibility reviewer/,
     question: "Is the UI/UX usable and accessible for a fresh user?",
@@ -279,7 +279,7 @@ test("primary questions and perspectives match both public indexes", async () =>
 
 test("mission context preserves fresh discovery and authorized lifecycle inputs", async () => {
   const [bob, regression] = await Promise.all([
-    readRepositoryFile("qa-suite/references/agents/bob-qa.md"),
+    readRepositoryFile("qa-suite/references/agents/fresh-user-qa.md"),
     readRepositoryFile("qa-suite/references/agents/regression-qa.md"),
   ]);
 
@@ -436,8 +436,8 @@ test("specialist rollout preserves lane-specific decision boundaries", async () 
     /Run the full automated suite first/,
   );
   assert.match(laneMarkdown["regression-qa"], /2–3 times/);
-  assert.match(laneMarkdown["bob-qa"], /15-minute.*60-minute/s);
-  assert.match(laneMarkdown["bob-qa"], /NEVER read implementation source/);
+  assert.match(laneMarkdown["fresh-user-qa"], /15-minute.*60-minute/s);
+  assert.match(laneMarkdown["fresh-user-qa"], /NEVER read implementation source/);
   assert.match(
     laneMarkdown["performance-qa"],
     /a number without a baseline is not a finding/,
@@ -506,7 +506,7 @@ test("specialist roles do not inflate confidence or claim qualifications", async
 test("authorized audience fallback and sensitive output stay distinct", async () => {
   const [skill, bob, api, template, readme] = await Promise.all([
     readRepositoryFile("qa-suite/SKILL.md"),
-    readRepositoryFile("qa-suite/references/agents/bob-qa.md"),
+    readRepositoryFile("qa-suite/references/agents/fresh-user-qa.md"),
     readRepositoryFile("qa-suite/references/agents/api-qa.md"),
     readRepositoryFile("qa-suite/assets/qa-context-template.md"),
     readRepositoryFile("README.md"),

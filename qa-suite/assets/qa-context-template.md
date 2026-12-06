@@ -68,7 +68,7 @@ Optional source-of-truth documents. Use `N/A` when a project has none.
 
 ## Core flows
 
-List the user-facing flows agents should exercise. bob-qa tests all of them;
+List the user-facing flows agents should exercise. fresh-user-qa tests all of them;
 regression-qa tests the ones touched by a diff; compatibility-qa reuses this
 list for its matrix.
 

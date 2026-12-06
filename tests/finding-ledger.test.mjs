@@ -1116,12 +1116,19 @@ test("explicit migration changes only version and gates new lane dispatch", asyn
   t.after(() => rm(mixedRepository, { recursive: true, force: true }));
   const rows = await readJsonl("tests/fixtures/finding-ledger-valid.jsonl");
   const v1Row = clone(rows[0]);
+  v1Row.lane = "bob-qa";
+  v1Row.reports[0].lane = "bob-qa";
   v1Row.component = "authentication";
   const v1Source = `${JSON.stringify(v1Row)}\n`;
   await writeFile(join(repository, "findings.jsonl"), v1Source);
 
   const before = await validateProject({ repository });
   assert.equal(before.schemaVersion, 1);
+  assert.equal((await preflightLane({ repository, lane: "bob-qa" })).lane, "bob-qa");
+  await assert.rejects(
+    preflightLane({ repository, lane: "fresh-user-qa" }),
+    new RegExp(`migrate.*--to 2.*${before.digest}`),
+  );
   assert.equal((await preflightLane({ repository, lane: "smoke-qa" })).lane, "smoke-qa");
   await assert.rejects(
     preflightLane({ repository, lane: "reliability-qa" }),
@@ -1147,6 +1154,8 @@ test("explicit migration changes only version and gates new lane dispatch", asyn
   });
   assert.equal(migrated.schemaVersion, 2);
   assert.equal(migrated.rows[0].schema_version, 2);
+  assert.equal((await preflightLane({ repository, lane: "bob-qa" })).lane, "bob-qa");
+  assert.equal((await preflightLane({ repository, lane: "fresh-user-qa" })).lane, "fresh-user-qa");
   const semanticV1 = clone(v1Row);
   const semanticV2 = clone(migrated.rows[0]);
   delete semanticV1.schema_version;

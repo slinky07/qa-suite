@@ -4,7 +4,7 @@
    - If the host has subagents, task agents, background agents, workers, or
      any equivalent delegation tool, you MUST use them.
    - Spawn a separate QA subagent for each selected QA identity. One subagent
-     answers exactly one question: smoke, regression, Bob UX/accessibility,
+     answers exactly one question: smoke, regression, fresh-user UX/accessibility,
      performance, reliability, deployment, data integrity, security, API
      contract, compatibility, or one exact registered temporary-specialist
      question.

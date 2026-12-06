@@ -12,7 +12,7 @@ checks below.
   crash loop.
 - One representative action per core flow.
 
-## bob-qa — accessibility checklist (desktop)
+## fresh-user-qa — accessibility checklist (desktop)
 
 | Check | Standard |
 |---|---|
@@ -25,7 +25,7 @@ checks below.
 For web-view shells, also run the WCAG table from `web.md` against the
 rendered content.
 
-## bob-qa — visual weirdness sweep
+## fresh-user-qa — visual weirdness sweep
 
 Design oracle: the project's own design tokens/docs when defined, otherwise
 the OS convention (Windows Fluent: targets ≥40epx; macOS HIG; GNOME HIG).

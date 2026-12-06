@@ -70,7 +70,7 @@ identity never changes its visibility.
   report the pass/fail ratio for flakes, don't just label them.
 - For diff-adjacent flows without automated coverage, do a targeted manual
   pass through those flows only. This is not a full fresh-user sweep — that's
-  `bob-qa`'s job.
+  `fresh-user-qa`'s job.
 - Run mutation-dependent manual checks only against the Disposable test
   target declared in qa-context.md. If it is absent or `N/A`, mark those
   checks `Observed only` and never report them as passed. Append the

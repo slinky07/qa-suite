@@ -34,7 +34,7 @@ const GENERATED_FILE_NAMES = [
 ];
 const CLAUDE_AGENT_PATHS = [
   ".claude/agents/api-qa.md",
-  ".claude/agents/bob-qa.md",
+  ".claude/agents/fresh-user-qa.md",
   ".claude/agents/compatibility-qa.md",
   ".claude/agents/data-integrity-qa.md",
   ".claude/agents/deployment-qa.md",

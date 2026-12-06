@@ -15,7 +15,7 @@
    findings.
 3. **Determine the platform** (web / android / ios / desktop) from
    qa-context.md, and read the matching file in `references/platforms/`
-   **before** running bob-qa, smoke-qa, performance-qa, security-qa, or
+   **before** running fresh-user-qa, smoke-qa, performance-qa, security-qa, or
    compatibility-qa — those five have platform-specific checklists that live
    there, not in the agent files.
 4. **Pick which agents to run** from the [trigger table](../SKILL.md#when-to-run-what) (or the user's

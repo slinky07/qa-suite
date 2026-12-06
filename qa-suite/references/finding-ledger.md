@@ -185,6 +185,11 @@ Visibility can change; committed history cannot be made private later.
 Lanes may propose sensitivity. The orchestrator may tighten to redacted, but
 it never clears redaction or copies private details into the ledger.
 
+New fresh-user findings use `fresh-user-qa` in schema version 2. Keep
+`bob-qa` in historical rows and report pointers. An existing version-1
+ledger must use the explicit migration below before it records a new
+`fresh-user-qa` finding. Migration preserves finding IDs and lane values.
+
 ## Reconciliation and write safety
 
 Machine-verifiable proposal completeness is defined by

@@ -38,7 +38,7 @@
       "id": "same-component-distinct-auth-defects",
       "expected": "split",
       "left": {
-        "lane": "bob-qa",
+        "lane": "fresh-user-qa",
         "component": "authentication",
         "location": "sign-in form",
         "defect_record": {

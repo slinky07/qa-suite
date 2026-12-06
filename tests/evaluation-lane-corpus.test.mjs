@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   SHIPPED_LANES,
+  currentLaneIdentity,
   parseContractJson,
   validateFixtureManifest,
   validateOracleSet,
@@ -200,7 +201,7 @@ test("the committed corpus covers exactly ten shipped lanes without cross-suite 
     )];
     assert.equal(suitePairTokens.length, expected.pairCount);
 
-    lanes.push(suite.lane);
+    lanes.push(currentLaneIdentity(suite.lane));
     pairTokens.push(...suitePairTokens);
     caseIds.push(...suite.cases.map(({ id }) => id));
     commitments.push(

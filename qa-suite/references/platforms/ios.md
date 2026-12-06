@@ -12,7 +12,7 @@ the Android equivalent to the iOS toolchain and say you did so.
   window (Console / `xcrun simctl spawn booted log`).
 - One representative action per core flow.
 
-## bob-qa — accessibility checklist (iOS)
+## fresh-user-qa — accessibility checklist (iOS)
 
 | Check | Standard |
 |---|---|
@@ -26,7 +26,7 @@ the Android equivalent to the iOS toolchain and say you did so.
 Automated assist: Accessibility Inspector (Xcode). Supplements manual
 VoiceOver passes.
 
-## bob-qa — visual weirdness sweep
+## fresh-user-qa — visual weirdness sweep
 
 Design oracle: the project's own design tokens/docs when defined, otherwise
 Apple Human Interface Guidelines. Evidence per finding: screenshot.

@@ -808,7 +808,9 @@ function createdFindingRow(project, inventory, decision, entry, sourceProposal) 
   return {
     id: decision.stable_finding_id,
     schema_version: project.schemaVersion,
-    lane: entry.reference.lane,
+    // A historical confirmation retains its report provenance. A distinct new
+    // finding belongs to the currently shipped lane.
+    lane: entry.reference.lane === "bob-qa" ? "fresh-user-qa" : entry.reference.lane,
     severity: entry.proposal.severity,
     priority: entry.proposal.priority,
     component: entry.proposal.component,
