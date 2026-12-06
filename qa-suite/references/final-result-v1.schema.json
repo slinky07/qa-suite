@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QA-Suite final result, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "verdict", "reason", "checks", "exit_code"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "verdict": { "enum": ["Go", "Go with findings", "No-Go", "Blocked", null] },
+    "reason": { "type": "string" },
+    "checks": { "type": "array", "items": { "$ref": "#/$defs/lane" } },
+    "exit_code": { "enum": [0, 1, 2, 64] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "verdict": { "enum": ["Go with findings", "No-Go", "Blocked", null] } } },
+      "then": { "properties": { "reason": { "$ref": "#/$defs/reason" } } }
+    },
+    {
+      "if": { "properties": { "verdict": { "const": null } } },
+      "then": { "properties": { "checks": { "const": [] }, "exit_code": { "const": 64 } } }
+    }
+  ],
+  "$defs": {
+    "reason": { "type": "string", "pattern": "\\S" },
+    "identifier": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$" },
+    "lane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "state", "required", "reason", "finding_ids"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "state": { "enum": ["pass", "warn", "inconclusive", "skipped", "fail"] },
+        "required": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "finding_ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/identifier" } },
+        "approval": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "owner": { "type": "string" },
+            "date": { "type": "string" },
+            "reason": { "type": "string" }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "state": { "enum": ["warn", "inconclusive", "skipped", "fail"] } } },
+          "then": { "properties": { "reason": { "$ref": "#/$defs/reason" } } }
+        }
+      ]
+    }
+  }
+}
