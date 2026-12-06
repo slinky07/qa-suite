@@ -25,6 +25,7 @@ import {
   canonicalJson,
   CASE_DISCLOSURE_PATH,
   createCaseDisclosure,
+  currentLaneIdentity,
   parseContractJson,
   sha256,
   validateClosedCaseRun,
@@ -578,10 +579,16 @@ async function loadFrozenCase({
   }
   const inputs = [...fixtureEntries, ...subjectEntries].sort(comparePaths);
   const runId = `run_${randomBytes(16).toString("hex")}`;
+  // Historical subjects still need their own contract. Resolve from the exact
+  // subject tree, never the controller checkout or the mutable lane root.
+  const currentLane = currentLaneIdentity(suite.lane);
+  const lane = subjectTree.some(({ path }) => path === `qa-suite/references/agents/${currentLane}.md`)
+    ? currentLane
+    : suite.lane;
   const disclosure = createCaseDisclosure({
     runId,
     subjectCommit,
-    suite,
+    suite: { ...suite, lane },
     suiteCase,
     writableRoots,
   });
@@ -598,7 +605,7 @@ async function loadFrozenCase({
     controller_program: program,
     fixture_entries: fixtureEntries,
     inputs,
-    lane: suite.lane,
+    lane,
     report_folder: reportFolder,
     run_id: runId,
     subject_commit: subjectCommit,

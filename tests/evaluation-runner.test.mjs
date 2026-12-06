@@ -241,6 +241,7 @@ async function createHarness(
     suiteLane = "bob-qa",
     subjectDirectoryDepth = 0,
     subjectFileCount = 0,
+    freshUserContract = false,
     subjectSymlink = false,
   } = {},
 ) {
@@ -335,6 +336,9 @@ async function createHarness(
     join(repository, "qa-suite", "SKILL.md"),
     "subject version two\n",
   );
+  if (freshUserContract) {
+    await write(join(repository, "qa-suite/references/agents/fresh-user-qa.md"), "# Fresh-User QA\n");
+  }
   if (subjectDirectoryDepth > 0) {
     await write(
       join(
@@ -1029,6 +1033,14 @@ test("close rejects a tampered hash-chain journal", async (t) => {
     () => closeCaseRun({ statePath: prepared.state_path }),
     /sequence is not monotonic|sha256 does not match/u,
   );
+});
+
+test("a frozen usability suite dispatches the contract shipped by the selected subject", async (t) => {
+  const harness = await createHarness(t, { freshUserContract: true });
+  const result = await prepare(harness);
+  const disclosure = JSON.parse(await readFile(join(result.lane_root, CASE_DISCLOSURE_PATH), "utf8"));
+  assert.equal(disclosure.lane, "fresh-user-qa");
+  assert.equal(result.preparation.lane, disclosure.lane);
 });
 
 test("single-case disclosure rejects extra, overlapping, and multiple roots", () => {
