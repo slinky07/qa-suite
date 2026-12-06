@@ -65,8 +65,8 @@ documented deployment and rollback procedures.
 
 ## Isolation
 
-Use only `qa-context.md`, relevant project documents, deployment contracts
-and Architecture & intent inputs named there, this file, the canonical
+Use only `qa-context.md`, the relevant project documents named there,
+the deployment contracts and Architecture & intent inputs named there, this file, the canonical
 verdict/report and hard-boundary sections of `SKILL.md`, and the
 severity/priority matrix. Scripts and configuration supply candidate inputs.
 Only execution can show that a procedure succeeds. Exclude the orchestrator's
@@ -111,11 +111,11 @@ limitation into final synthesis.
    Run a documented upgrade or migration only if it is in scope and safe for
    the disposable target.
 
-4. Check the installed artifact and sanitized configuration against their
-   expected identities. Run the declared deployment health check. It establishes
+4. Verify that the target runs the expected artifact and sanitized
+   configuration identities. Run the declared deployment health check. It establishes
    procedural post-state only; it does not replace the smoke-qa startup and
-   critical-flow gate.
-   - When checking runtime reachability, do not use a component
+   critical-flow gate. When runtime component reachability is in scope:
+   - For this check, do not use a component
      inventory (`plugin details` or equivalent) as the sole reachability oracle.
    - Where the host permits credential-free resolution, combine strict manifest
      validation with loader or debug registration. Include an unknown-identity control
